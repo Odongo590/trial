@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}<h1>Checkout</h1>
+<div class="cols"><form class="panel form" method="post"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<label for="zone">Delivery zone</label><select id="zone" name="zone">{% for z,f in zones.items() %}<option value="{{ z }}">{{ z }} (fee {{ f|money }})</option>{% endfor %}</select>
+<label for="address">Street address &amp; landmarks</label><textarea id="address" name="address" rows="2" required></textarea>
+<label for="phone">Phone for the rider</label><input id="phone" name="phone" value="{{ user.phone }}" required>
+<label for="slot">Delivery slot (today or next open day)</label><select id="slot" name="slot">{% for s in slots %}<option>{{ s }}</option>{% endfor %}</select>
+<label for="payment">Payment</label><select id="payment" name="payment">{% for p in payments %}<option>{{ p }}</option>{% endfor %}</select>
+<label for="note">Note to the packer (optional)</label><input id="note" name="note" placeholder="e.g. ripe tomatoes please">
+<p><button class="btn">Place order</button></p></form>
+<aside class="panel"><h2>Summary</h2>{% for l in lines %}<p>{{ l.qty }} × {{ l.p.name }}<span style="float:right">{{ l.total|money }}</span></p>{% endfor %}
+<hr><p><strong>Subtotal</strong><span style="float:right">{{ sub|money }}</span></p>
+<p class="muted">Delivery fee is added by zone, free over {{ free_over|money }}.</p></aside></div>{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}<h1>My orders</h1>
+{% if not orders %}<p>No orders yet. <a href="{{ url_for('shop') }}">Fill a basket</a>.</p>{% else %}<div class="scroll"><table>
+<tr><th>Order</th><th>Placed</th><th>Status</th><th class="right">Total</th></tr>
+{% for o in orders %}<tr><td><a href="{{ url_for('order_detail', oid=o.id) }}">#{{ o.id }}</a></td><td>{{ o.created }}</td>
+<td><span class="status {{ o.status }}">{{ o.status }}</span></td><td class="right">{{ o.total|money }}</td></tr>{% endfor %}</table></div>{% endif %}{% endblock %}

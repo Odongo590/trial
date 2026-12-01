@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<form class="panel form" method="post" style="max-width:420px">
+<h1>{{ 'Create your account' if mode=='register' else 'Log in' }}</h1><input type="hidden" name="_csrf" value="{{ csrf }}">
+{% if mode=='register' %}<label for="name">Name</label><input id="name" name="name" required>
+<label for="phone">Phone</label><input id="phone" name="phone">{% endif %}
+<label for="email">Email</label><input id="email" type="email" name="email" required>
+<label for="password">Password</label><input id="password" type="password" name="password" required>
+<p><button class="btn">{{ 'Create account' if mode=='register' else 'Log in' }}</button></p></form>{% endblock %}

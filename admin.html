@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h1>Admin</h1><p class="muted">Revenue (excluding cancelled): <strong>{{ revenue|money }}</strong></p>
+<h2>Orders</h2><div class="scroll"><table><tr><th>#</th><th>Customer</th><th>Zone / slot</th><th>Total</th><th>Status</th></tr>
+{% for o in orders %}<tr><td><a href="{{ url_for('order_detail', oid=o.id) }}">{{ o.id }}</a></td><td>{{ o.cname }}</td><td>{{ o.zone }} · {{ o.slot }}</td><td>{{ o.total|money }}</td>
+<td><form method="post" action="{{ url_for('admin_order', oid=o.id) }}"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<select name="status" aria-label="Status">{% for s in statuses %}<option {{ 'selected' if s==o.status }}>{{ s }}</option>{% endfor %}</select> <button class="btn">Save</button></form></td></tr>{% endfor %}</table></div>
+<h2>Products &amp; stock</h2><div class="scroll"><table><tr><th>Name</th><th>Category</th><th>Unit</th><th>Price</th><th>Stock</th><th></th></tr>
+{% for p in products + [none] %}<tr><form method="post" action="{{ url_for('admin_product') }}"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<input type="hidden" name="id" value="{{ p.id if p else '' }}">
+<td><input name="name" value="{{ p.name if p else '' }}" placeholder="New product" required></td>
+<td><input name="category" value="{{ p.category if p else '' }}" required></td><td><input name="unit" value="{{ p.unit if p else '' }}" required></td>
+<td><input name="price" type="number" step="0.01" min="0" value="{{ p.price if p else '' }}" required></td>
+<td><input class="qty" name="stock" type="number" min="0" value="{{ p.stock if p else '' }}" required></td>
+<td><button class="btn">{{ 'Save' if p else 'Add' }}</button></td></form></tr>{% endfor %}</table></div>{% endblock %}

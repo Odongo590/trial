@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h1>Fresh from the city's markets</h1>
+<form class="bar" method="get"><input name="q" value="{{ q }}" placeholder="Search tomatoes, rice, milk…" aria-label="Search products">
+{% if cat %}<input type="hidden" name="cat" value="{{ cat }}">{% endif %}<button class="btn">Search</button></form>
+<nav class="bar chips"><a href="{{ url_for('shop') }}" class="{{ '' if cat else 'on' }}">All</a>
+{% for c in cats %}<a href="{{ url_for('shop', cat=c) }}" class="{{ 'on' if c==cat }}">{{ c }}</a>{% endfor %}</nav>
+<div class="grid">{% for p in products %}<div class="item"><span class="cat">{{ p.category }}</span><strong>{{ p.name }}</strong>
+<span class="price">{{ p.price|money }} <small class="muted">/ {{ p.unit }}</small></span>
+{% if p.stock == 0 %}<span class="low">Out of stock</span>{% else %}
+{% if p.stock < 10 %}<span class="low">Only {{ p.stock }} left</span>{% endif %}
+<form method="post" action="{{ url_for('cart_add', pid=p.id) }}"><input type="hidden" name="_csrf" value="{{ csrf }}">
+<input type="number" name="qty" value="1" min="1" max="{{ p.stock }}" aria-label="Quantity"><button class="btn">Add to basket</button></form>{% endif %}</div>
+{% else %}<p>No products match. Try another search or clear the category.</p>{% endfor %}</div>{% endblock %}

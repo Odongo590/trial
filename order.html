@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<h1>Order #{{ o.id }} <span class="status {{ o.status }}">{{ o.status }}</span></h1>
+<div class="cols"><div class="scroll"><table><tr><th>Item</th><th>Qty</th><th class="right">Total</th></tr>
+{% for i in items %}<tr><td>{{ i.name }} <span class="muted">({{ i.unit }})</span></td><td>{{ i.qty }}</td><td class="right">{{ (i.price*i.qty)|money }}</td></tr>{% endfor %}
+<tr><td colspan="2" class="right">Delivery</td><td class="right">{{ o.delivery|money }}</td></tr>
+<tr><td colspan="2" class="right"><strong>Total</strong></td><td class="right"><strong>{{ o.total|money }}</strong></td></tr></table></div>
+<aside class="panel"><p><strong>{{ o.zone }}</strong><br>{{ o.address }}<br>{{ o.phone }}</p><p>Slot: {{ o.slot }}<br>Payment: {{ o.payment }}</p>
+{% if o.note %}<p class="muted">Note: {{ o.note }}</p>{% endif %}
+{% if o.status == 'Placed' and o.user_id == user.id %}<form method="post" action="{{ url_for('order_cancel', oid=o.id) }}"><input type="hidden" name="_csrf" value="{{ csrf }}"><button class="btn alt">Cancel order</button></form>{% endif %}</aside></div>{% endblock %}

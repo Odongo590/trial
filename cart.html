@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}<h1>Your basket</h1>
+{% if not lines %}<p>Your basket is empty. <a href="{{ url_for('shop') }}">Start shopping</a>.</p>{% else %}
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf }}"><div class="scroll"><table>
+<tr><th>Item</th><th>Price</th><th>Qty (0 removes)</th><th class="right">Total</th></tr>
+{% for l in lines %}<tr><td>{{ l.p.name }} <span class="muted">({{ l.p.unit }})</span></td><td>{{ l.p.price|money }}</td>
+<td><input class="qty" type="number" min="0" max="{{ l.p.stock }}" name="q_{{ l.p.id }}" value="{{ l.qty }}"></td><td class="right">{{ l.total|money }}</td></tr>{% endfor %}
+<tr><td colspan="3" class="right"><strong>Subtotal</strong></td><td class="right"><strong>{{ sub|money }}</strong></td></tr></table></div>
+<p class="muted">Delivery is free on orders over {{ free_over|money }}.</p>
+<button class="btn alt" style="background:var(--ink)">Update basket</button>
+<a class="btn" href="{{ url_for('checkout') }}">Go to checkout</a></form>{% endif %}{% endblock %}
